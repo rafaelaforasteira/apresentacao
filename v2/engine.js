@@ -43,6 +43,7 @@
     if (i !== cur) {
       if (S[cur]) { S[cur].classList.remove('on'); FX.stop(S[cur]); }
       var changed = cur > -1;
+      if (changed) root.classList.add('moved');   // a partir da 1ª troca, entradas esperam o slide anterior sair
       cur = i; S[cur].classList.add('on'); FX.start(S[cur]);
       root.setAttribute('data-bg', S[cur].getAttribute('data-bg') || 'light');
       if (window.rcPlay) rcPlay(S[cur]);

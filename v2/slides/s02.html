@@ -64,6 +64,7 @@
     .tk[data-k="0"] span,.tk[data-k="12"] span{display:none}
     .tk:focus-visible::before{background:var(--brand);height:26px;margin-top:-13px}
     /* ===== passo 1: a tela se reorganiza para receber os blocos ===== */
+    /* (layout das etapas) */
     .g-kick,.goal,.tl,.stmt{transition:top .9s cubic-bezier(.65,0,.25,1),transform .9s cubic-bezier(.65,0,.25,1),font-size .9s cubic-bezier(.65,0,.25,1)}
     .s02:not([data-stepn="0"]) .g-kick{top:150px;font-size:16px}
     .s02:not([data-stepn="0"]) .goal{top:212px}
@@ -152,6 +153,7 @@
     }
     // ---- sequência automática ao entrar no slide ----
     var run = ++st.run;
+    var off = document.documentElement.classList.contains('moved') ? 0 : -500;   // aberto direto no slide: sem o respiro da troca
     sl.classList.remove('built'); goal.classList.remove('done'); select(-1);
     dot.classList.remove('on'); months(0); paint(0, 0);
     if (reduce) { sl.classList.add('built'); paint(12, TOTAL); months(12); dot.classList.add('on'); goal.classList.add('done'); return; }
@@ -160,9 +162,9 @@
       if (k > 12) { goal.classList.add('done'); if (window.SFX) SFX.chime(); return; }
       travel(k, k === 1 ? 1200 : 680, run, function () { if (window.SFX && k < 12) SFX.tok(-1); setTimeout(function () { month(k + 1); }, 420); });
     }
-    setTimeout(function () { if (live(run)) sl.classList.add('built'); }, 450);   // a linha do tempo nasce
-    setTimeout(function () { if (live(run)) dot.classList.add('on'); }, 1850);    // ponto acende em 01.01
-    setTimeout(function () { month(1); }, 2350);
+    setTimeout(function () { if (live(run)) sl.classList.add('built'); }, 1250 + off);   // a linha do tempo nasce
+    setTimeout(function () { if (live(run)) dot.classList.add('on'); }, 2650 + off);    // ponto acende em 01.01
+    setTimeout(function () { month(1); }, 3150 + off);
   };
   (window.HOOKS = window.HOOKS || {})['s02:step'] = function (sl, step, reduce) {
     var cards = sl.querySelectorAll('.card');

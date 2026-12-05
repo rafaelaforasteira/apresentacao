@@ -27,8 +27,8 @@ html,body{height:100%;background:var(--k0);overflow:hidden;font-family:var(--in)
 #deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
 /* conteúdo nunca passa de 1920px de largura útil, mesmo no ultrawide */
 .wrap{position:absolute;top:0;bottom:0;left:50%;width:1920px;transform:translateX(-50%)}
-.s{position:absolute;inset:0;overflow:hidden;background:transparent;z-index:2;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}
-.s.on{opacity:1;visibility:visible;transition:opacity .7s var(--ease),visibility 0s}
+.s{position:absolute;inset:0;overflow:hidden;background:transparent;z-index:2;opacity:0;visibility:hidden;transition:opacity .42s ease,visibility 0s .42s}
+.s.on{opacity:1;visibility:visible;transition:opacity .5s ease var(--enter,0s),visibility 0s}
 canvas.fx{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* ---------- moldura (nav superior) ---------- */
@@ -37,10 +37,6 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;display:block}
 .logo{display:flex;align-items:center;gap:16px;color:var(--brand)}
 .logo .lm{height:34px;width:auto}
 .logo .lw{height:15px;width:auto;margin-top:2px}
-.nav{display:flex;gap:34px}
-.nav span{position:relative;padding-bottom:8px;opacity:.55;transition:opacity .4s}
-.nav span.cur{opacity:1;color:var(--wh)}
-.nav span.cur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:linear-gradient(90deg,var(--or),var(--gold))}
 .foot{position:absolute;left:72px;right:72px;bottom:40px;display:flex;justify-content:space-between;align-items:center;z-index:10;
   font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3)}
 .foot b{color:var(--wh);font-weight:500}
@@ -51,8 +47,8 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;display:block}
 .grad,.gch{background:linear-gradient(100deg,#FFE6D8 0%,#FFC2A4 24%,var(--brand) 58%,#E0683A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- revelação (entrada e passos de clique) ---------- */
-.rv{opacity:0;transform:translateY(28px);filter:blur(10px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
-.s.on .rv:not([data-step]),.s.on .rv[data-step].shown{opacity:1;transform:none;filter:none}
+.rv{opacity:0;transform:translateY(28px);filter:blur(10px);transition:opacity .35s ease,transform .35s ease,filter .35s ease;transition-delay:0s}
+.s.on .rv:not([data-step]),.s.on .rv[data-step].shown{opacity:1;transform:none;filter:none;transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--enter,0s) + var(--d,0s))}
 .reduce .rv{transition:none!important;filter:none!important}
 
 /* ---------- interface ---------- */
@@ -206,6 +202,9 @@ body:hover #hud,#hud:focus-within{opacity:1}
 
 /* regra: quebras de linha orgânicas (sem segunda linha curtinha) */
 .s p,.s h1,.s h2,.s h3{text-wrap:balance}
+
+/* respiro entre slides: depois da abertura, cada slide novo espera o anterior sair */
+:root.booted,:root.moved{--enter:.5s}
 </style></head>
 <body><div id="bar"><i></i></div><main id="stage"><div id="deck"><div id="bg"><canvas class="fx" data-fx="corridor"></canvas>
 <div class="glass"></div></div><!-- SLIDE 01 · CAPA — XINGYU 2027 · PLANEJAMENTO & REESTRUTURAÇÃO -->
@@ -295,6 +294,7 @@ body:hover #hud,#hud:focus-within{opacity:1}
     .tk[data-k="0"] span,.tk[data-k="12"] span{display:none}
     .tk:focus-visible::before{background:var(--brand);height:26px;margin-top:-13px}
     /* ===== passo 1: a tela se reorganiza para receber os blocos ===== */
+    /* (layout das etapas) */
     .g-kick,.goal,.tl,.stmt{transition:top .9s cubic-bezier(.65,0,.25,1),transform .9s cubic-bezier(.65,0,.25,1),font-size .9s cubic-bezier(.65,0,.25,1)}
     .s02:not([data-stepn="0"]) .g-kick{top:150px;font-size:16px}
     .s02:not([data-stepn="0"]) .goal{top:212px}
@@ -383,6 +383,7 @@ body:hover #hud,#hud:focus-within{opacity:1}
     }
     // ---- sequência automática ao entrar no slide ----
     var run = ++st.run;
+    var off = document.documentElement.classList.contains('moved') ? 0 : -500;   // aberto direto no slide: sem o respiro da troca
     sl.classList.remove('built'); goal.classList.remove('done'); select(-1);
     dot.classList.remove('on'); months(0); paint(0, 0);
     if (reduce) { sl.classList.add('built'); paint(12, TOTAL); months(12); dot.classList.add('on'); goal.classList.add('done'); return; }
@@ -391,9 +392,9 @@ body:hover #hud,#hud:focus-within{opacity:1}
       if (k > 12) { goal.classList.add('done'); if (window.SFX) SFX.chime(); return; }
       travel(k, k === 1 ? 1200 : 680, run, function () { if (window.SFX && k < 12) SFX.tok(-1); setTimeout(function () { month(k + 1); }, 420); });
     }
-    setTimeout(function () { if (live(run)) sl.classList.add('built'); }, 450);   // a linha do tempo nasce
-    setTimeout(function () { if (live(run)) dot.classList.add('on'); }, 1850);    // ponto acende em 01.01
-    setTimeout(function () { month(1); }, 2350);
+    setTimeout(function () { if (live(run)) sl.classList.add('built'); }, 1250 + off);   // a linha do tempo nasce
+    setTimeout(function () { if (live(run)) dot.classList.add('on'); }, 2650 + off);    // ponto acende em 01.01
+    setTimeout(function () { month(1); }, 3150 + off);
   };
   (window.HOOKS = window.HOOKS || {})['s02:step'] = function (sl, step, reduce) {
     var cards = sl.querySelectorAll('.card');
@@ -472,6 +473,7 @@ body:hover #hud,#hud:focus-within{opacity:1}
     if (i !== cur) {
       if (S[cur]) { S[cur].classList.remove('on'); FX.stop(S[cur]); }
       var changed = cur > -1;
+      if (changed) root.classList.add('moved');   // a partir da 1ª troca, entradas esperam o slide anterior sair
       cur = i; S[cur].classList.add('on'); FX.start(S[cur]);
       root.setAttribute('data-bg', S[cur].getAttribute('data-bg') || 'light');
       if (window.rcPlay) rcPlay(S[cur]);
