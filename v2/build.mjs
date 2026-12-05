@@ -1,5 +1,5 @@
-import fs from 'node:fs'; import path from 'node:path';
-const D = path.dirname(new URL(import.meta.url).pathname);
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const D = path.dirname(fileURLToPath(import.meta.url));
 const TOTAL = 40;
 const f = (file, fam, w, st = 'normal') => `@font-face{font-family:'${fam}';font-style:${st};font-weight:${w};font-display:block;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(D, 'fonts', file)).toString('base64')}) format('woff2')}`;
 const FONTS = [['space-grotesk', 'Space Grotesk', [300, 400, 500, 600, 700]], ['inter', 'Inter', [300, 400, 500, 600, 700, 800]]]
