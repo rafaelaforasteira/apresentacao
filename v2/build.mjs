@@ -9,16 +9,16 @@ const LOGO = `<svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg"
 const BR = JSON.parse(fs.readFileSync(path.join(D, 'brand', 'paths.json'), 'utf8'));
 const MARK = (cls = '') => `<svg class="${cls}" viewBox="0 0 958 584"><path fill="currentColor" fill-rule="evenodd" d="${BR.mark}"/></svg>`;
 const WORD = (cls = '') => `<svg class="${cls}" viewBox="0 0 816 132"><path fill="currentColor" fill-rule="evenodd" d="${BR.word}"/></svg>`;
+const FLAGS = JSON.parse(fs.readFileSync(path.join(D, 'brand', 'flags.json'), 'utf8'));
 const files = fs.readdirSync(path.join(D, 'slides')).filter(x => /^s\d+\.html$/.test(x)).sort();
 const slides = files.map((file, i) => {
   let h = fs.readFileSync(path.join(D, 'slides', file), 'utf8');
   const ch = (h.match(/data-ch="(\w+)"/) || [])[1];
-  return h.replace('{{FRAME}}', '').replace('{{FOOT}}', '').replace(/\{\{MARK:(\w*)\}\}/g, (_, c) => MARK(c)).replace(/\{\{WORD:(\w*)\}\}/g, (_, c) => WORD(c));
+  return h.replace('{{FRAME}}', '').replace('{{FOOT}}', '').replace(/\{\{MARK:(\w*)\}\}/g, (_, c) => MARK(c)).replace(/\{\{WORD:(\w*)\}\}/g, (_, c) => WORD(c)).replace(/\{\{FLAG:(\w+)\}\}/g, (_, k) => FLAGS[k].replace('class="flag"', 'class="flag-i"'));
 }).join('\n');
 const BG = `<div id="bg"><canvas class="fx" data-fx="corridor"></canvas>
 <div class="glass"></div></div>`;
 const I18N = JSON.parse(fs.readFileSync(path.join(D, 'i18n.json'), 'utf8'));
-const FLAGS = JSON.parse(fs.readFileSync(path.join(D, 'brand', 'flags.json'), 'utf8'));
 const LANGUI = `<div id="lang" role="group" aria-label="Idioma / 语言">${I18N._langs.map(([k, l, t]) => `<button data-lang="${k}" title="${t}">${FLAGS[k]}<span>${l}</span></button>`).join('')}</div>`;
 const CJK = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">`;
 const I18NJS = `window.I18N=${JSON.stringify(I18N)};window.DECK_TOTAL=${TOTAL};`;
