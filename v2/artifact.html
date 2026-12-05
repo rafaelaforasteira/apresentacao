@@ -479,7 +479,7 @@ html,body{margin:0!important;padding:0!important;background:#060607}</style>
       root.setAttribute('data-bg', S[cur].getAttribute('data-bg') || 'light');
       if (window.rcPlay) rcPlay(S[cur]);
       var hk = S[cur].getAttribute('data-hook'); if (hk && window.HOOKS && HOOKS[hk]) HOOKS[hk](S[cur], reduce);
-      if (changed && window.langMin) window.langMin(true);
+      if (changed && window.langForSlide) window.langForSlide();
       history.replaceState(null, '', '#' + (cur + 1));
     }
     step = st; paint();
@@ -636,20 +636,26 @@ html,body{margin:0!important;padding:0!important;background:#060607}</style>
     resplit();
   }
   if (langBox) {
+    // Regra: aberta por padrão só no slide 1. Nos demais, fica recolhida no idioma atual;
+    // se abrir (entrada da página ou clique), fecha sozinha depois de um tempinho.
     var minT = 0;
+    function autoClose(ms) { clearTimeout(minT); if (cur !== 0) minT = setTimeout(function () { langMin(true); }, ms); }
     window.langMin = function (on) {
       if (!langBox.classList.contains('ready')) langBox.classList.add('ready');
       clearTimeout(minT); langBox.classList.toggle('min', on);
     };
+    window.langForSlide = function () { if (cur === 0) langMin(false); else langMin(true); };
     langBox.addEventListener('click', function (e) {
       e.stopPropagation();
       if (!langBox.classList.contains('ready')) langBox.classList.add('ready');
-      if (langBox.classList.contains('min')) { langMin(false); return; }        // fechada: clique abre
+      if (langBox.classList.contains('min')) { langMin(false); autoClose(4500); return; }   // fechada: clique abre (e fecha sozinha)
       var b = e.target.closest('button'); if (!b) return;
       setLang(b.getAttribute('data-lang'));
-      clearTimeout(minT); minT = setTimeout(function () { langMin(true); }, 650); // escolheu: fecha
+      if (cur !== 0) autoClose(650);                                                       // escolheu: fecha (fora do slide 1)
     });
-    setTimeout(function () { langBox.classList.add('ready'); }, 3300);
+    langBox.addEventListener('mouseenter', function () { if (!langBox.classList.contains('min')) clearTimeout(minT); });
+    langBox.addEventListener('mouseleave', function () { if (!langBox.classList.contains('min') && langBox.classList.contains('ready')) autoClose(2500); });
+    setTimeout(function () { langBox.classList.add('ready'); autoClose(900); }, 3300);       // aberta direto num slide do meio: mostra e fecha
     ['mousedown', 'touchstart', 'touchend'].forEach(function (ev) { langBox.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true }); });
   }
   var saved = null; try { saved = localStorage.getItem('xy27-lang'); } catch (e) {}

@@ -32,7 +32,7 @@ tipografia fina e grande. Informação sempre clara antes de efeito.
 - Chinês: Noto Sans SC (mandarim) / Noto Sans TC (cantonês), tracking um pouco maior.
 
 ## Elementos fixos de interface
-- Topo esquerdo: ícone da marca. Topo direito: **seletor de idiomas** em pílula de vidro com bandeiras vetoriais estilo iOS (🇧🇷 PT · 🇨🇳 中文 · 🇭🇰 粵語). Aberta na abertura da capa; **recolhe mostrando só o idioma ativo** ao mudar de slide; clique abre; escolher um idioma aplica e recolhe.
+- Topo esquerdo: ícone da marca. Topo direito: **seletor de idiomas** em pílula de vidro com bandeiras vetoriais estilo iOS (🇧🇷 PT · 🇨🇳 中文 · 🇭🇰 粵語). **Aberta por padrão só no slide 1.** Nos demais fica recolhida no idioma ativo; se abrir (página aberta direto num slide do meio, ou clique), **fecha sozinha** depois de um tempinho; escolher um idioma aplica e recolhe. Voltar ao slide 1 reabre.
 - Topo: **fita de progresso** laranja fina (trilho + trecho aceso, ponta com brilho), baseada em 40 slides.
 - Rodapé direito: contador **atual → próximo — total**; etapas de animação dentro do slide aparecem como decimal (ex.: `02.1 → 02.2 — 40`).
 - **Sem** menu de capítulos, **sem** "clique para avançar", **sem** texto no rodapé esquerdo.
