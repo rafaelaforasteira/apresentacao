@@ -26,7 +26,7 @@
     <button class="mm-n kid" data-k="dist" data-step="0" style="left:1050px;top:450px;--d:1.70s"><i></i><span data-t="s17.f2">Distribuição</span></button>
     <button class="mm-n kid" data-k="man" data-step="0" style="left:1050px;top:570px;--d:1.85s"><i></i><span data-t="s17.f3">Manifesto</span></button>
     <button class="mm-n kid" data-k="rel" data-step="0" style="left:1050px;top:690px;--d:2.00s"><i></i><span data-t="s17.f4">Relacionamento</span></button>
-    <button class="mm-n dif" data-k="dif" data-step="0" style="left:1490px;top:390px;--d:2.5s"><span data-t="s16.f3">Diferenciais</span></button>
+    <div class="mm-n dif" data-step="0" style="left:1490px;top:390px;--d:2.5s"><span data-t="s16.f3">Diferenciais</span></div>
 
     <!-- na ponta dos Diferenciais -->
     <div class="mp-out mm-out" data-step="0" style="left:1490px;top:560px"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><span class="m" data-t="s18.out">Diferenciais percebidos: direto da fábrica, sem nenhuma barreira</span><span class="sb" data-t="s18.end2">Tudo feito para o brasileiro.</span></div></div>
@@ -38,7 +38,6 @@
       <div class="mm-i" data-k="man"><span class="mm-tg" data-t="s17.f3">Manifesto</span><h3 data-t="s18.f3h">Direto da fábrica, feito para o brasileiro</h3><p data-t="s18.f3p">Sem viagem, sem chinês, sem câmbio e sem intermediário: a ideia central de cada peça.</p></div>
       <div class="mm-i" data-k="rel"><span class="mm-tg" data-t="s17.f4">Relacionamento</span><h3 data-t="s18.f4h">A experiência prova o discurso</h3><p data-t="s18.f4p">Compra segura, preço em real e atendimento em português: o cliente sente cada diferencial na prática.</p></div>
       <div class="mm-i" data-k="perc"><span class="mm-tg" data-t="s16.f1">Percepção</span><h3 data-t="s17.wanth">A grande fábrica de semijoias chinesa com operação no Brasil</h3><p data-t="s17.wsub">Feita para atender do pequeno ao gigante.</p></div>
-      <div class="mm-i" data-k="dif"><span class="mm-tg" data-t="s16.f3">Diferenciais</span><h3 data-t="s18.dh">Direto da fonte, com o melhor preço</h3><p data-t="s18.dp">Viram conteúdo na produção e chegam ao público pela distribuição: site seguro, preço em real e atendimento em português.</p></div>
     </div>
 
     <div class="mp-trk mm-trk" data-step="0"><span data-t="mp.trk">Mapa estratégico</span><ol><li class="ok"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-t="s16.f1">Percepção</span></li><li class="ok now"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-t="s16.f3">Diferenciais</span></li><li><i><svg viewBox="0 0 24 24"><rect x="5.5" y="11" width="13" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></i><span data-t="s16.f2">Públicos</span></li><li><i><svg viewBox="0 0 24 24"><rect x="5.5" y="11" width="13" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></i><span data-t="s16.f4">Espaço no mercado</span></li></ol></div>
@@ -62,7 +61,11 @@
       sl.querySelectorAll('.mm-n[data-k]').forEach(function (b) {
         b.addEventListener('click', function (e) { e.stopPropagation(); pick(sl, b.classList.contains('act') ? null : b.getAttribute('data-k')); });
       });
-      sl.querySelector('.mm-pop').addEventListener('click', function (e) { e.stopPropagation(); pick(sl, null); });
+      document.addEventListener('click', function (e) {
+        if (!sl.classList.contains('on') || !sl.querySelector('.mm-pop.on')) return;
+        if (e.target.closest && e.target.closest('.s18b .mm-n[data-k]')) return;
+        e.stopPropagation(); e.preventDefault(); pick(sl, null);
+      }, true);
     };
   })();
   </script>
@@ -83,15 +86,15 @@
       font-family:var(--sg);font-size:22px;font-weight:500;white-space:nowrap;cursor:pointer;z-index:2;
       opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s,box-shadow .4s,background .4s,color .4s}
     .mm-n.shown{opacity:1;transform:none;transition:opacity .5s ease var(--d),transform .7s cubic-bezier(.3,1.5,.5,1) var(--d),box-shadow .4s,background .4s,color .4s}
+    .mm-n.dif,.mm-n.root{cursor:default}
     .mm-n.root{width:280px;height:72px;font-size:26px;background:#1D1915;color:#fff;cursor:default;box-shadow:0 22px 40px -22px rgba(30,20,10,.6)}
     .mm-n.perc{width:220px;color:#fff;background:radial-gradient(120% 140% at 15% 0%,#4FD18E 0%,#26A865 50%,#15824A 100%);box-shadow:0 20px 36px -20px rgba(21,130,74,.6)}
     .mm-n.dif{width:220px;color:#fff;background:radial-gradient(120% 140% at 15% 0%,#FFB08A 0%,#F98656 50%,#E0683A 100%);box-shadow:0 20px 36px -20px rgba(224,104,58,.6)}
     .mm-n.kid{width:260px;height:56px;font-size:21px;font-weight:400;background:#fff;color:#1D1915;box-shadow:0 14px 30px -18px rgba(90,45,15,.35),0 0 0 1px rgba(29,25,21,.08)}
     .mm-n.kid i{width:10px;height:10px;border-radius:50%;background:#F98656;flex:none}
-    .mm-n:not(.root):hover{box-shadow:0 18px 34px -16px rgba(90,45,15,.45),0 0 0 2px rgba(249,134,86,.5)}
+    .mm-n[data-k]:hover{box-shadow:0 18px 34px -16px rgba(90,45,15,.45),0 0 0 2px rgba(249,134,86,.5)}
     .mm-n.kid.act{background:#FDE7DA;color:#C9562A;box-shadow:0 18px 34px -16px rgba(224,104,58,.45),0 0 0 2.5px #F98656}
     .mm-n.perc.act{box-shadow:0 0 0 4px #F7F3EE,0 0 0 6.5px #22A862}
-    .mm-n.dif.act{box-shadow:0 0 0 4px #F7F3EE,0 0 0 6.5px #F98656}
 
     /* "Diferenciais percebidos" pendurado nos Diferenciais */
     .s18b .mm-out{z-index:1}
