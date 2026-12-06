@@ -9,6 +9,7 @@
         <iframe class="p20-if" title="Vídeo no Instagram" data-src="https://www.instagram.com/p/DePHeVoOB1p/embed/" scrolling="no" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
       <i class="p20-isl"></i>
+      <i class="p20-gl"></i>
     </div>
 
     <div class="p20-a">
@@ -21,16 +22,27 @@
     <div class="p20-b" data-step="1">
       <span class="pk-tag"><span data-t="s17c.bk">E a Xingyu?</span></span>
       <h2 data-t="s17c.bh">A Xingyu é o <em>acesso fácil à China</em>: importação direta da fonte.</h2>
-      <p data-t="s17c.bp">Agora, precisamos fazer com que os clientes percebam isso.</p>
-      <p class="p20-q" data-t="s17c.bq">Posicionamento não é o que dizemos ser. É o que o mercado enxerga quando olha para nós.</p>
+      <p data-t="s17c.bp">Agora, precisamos fazer com que os clientes percebam isso. Posicionamento não é o que dizemos ser, é o que o mercado enxerga quando olha para nós.</p>
     </div>
   </div>
   <style>
     /* celular */
     .p20-ph{position:absolute;left:300px;top:130px;width:420px;height:850px;padding:14px;border-radius:66px;background:linear-gradient(160deg,#2A2622,#0E0C0B);
       box-shadow:0 60px 100px -40px rgba(40,20,5,.55),inset 0 0 0 2px rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.4);
-      opacity:0;transform:translateY(80px) rotate(-3deg);transition:opacity .4s,transform .4s}
-    .s17c.on .p20-ph{opacity:1;transform:none;transition:opacity .8s ease calc(var(--enter,0s) + .2s),transform 1.2s cubic-bezier(.2,.75,.15,1) calc(var(--enter,0s) + .2s)}
+      transform-style:preserve-3d;opacity:0;transform:perspective(1800px) translate3d(0,90px,0) rotateX(10deg) rotateY(30deg) rotateZ(-3deg);transition:opacity .4s,transform .4s}
+    .s17c.on .p20-ph{opacity:1;transform:perspective(1800px) translate3d(0,0,0) rotateX(4deg) rotateY(16deg) rotateZ(-1deg);
+      transition:opacity .8s ease calc(var(--enter,0s) + .2s),transform 1.4s cubic-bezier(.2,.75,.15,1) calc(var(--enter,0s) + .2s)}
+    /* 17.6 · o celular gira de ladinho */
+    .s17c.on[data-stepn="1"] .p20-ph{transform:perspective(1800px) translate3d(30px,-10px,0) rotateX(3deg) rotateY(-24deg) rotateZ(1.5deg);transition:transform 1.5s cubic-bezier(.45,0,.15,1)}
+    /* espessura: duas chapas atrás da frente */
+    .p20-ph::before,.p20-ph::after{content:"";position:absolute;inset:0;border-radius:66px;background:linear-gradient(160deg,#3A342F,#141110);pointer-events:none}
+    .p20-ph::before{transform:translateZ(-7px)}
+    .p20-ph::after{transform:translateZ(-14px);background:#0B0908;box-shadow:0 60px 90px -40px rgba(40,20,5,.5)}
+    /* reflexo do vidro, que corre quando o celular gira */
+    .p20-gl{position:absolute;inset:14px;border-radius:52px;pointer-events:none;transform:translateZ(1px);
+      background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.2) 45%,rgba(255,255,255,0) 58%) no-repeat;background-size:250% 100%;background-position:100% 0;
+      opacity:.7;transition:background-position 1.5s cubic-bezier(.45,0,.15,1)}
+    .s17c.on[data-stepn="1"] .p20-gl{background-position:0 0}
     .p20-scr{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;background:#fff}
     .p20-if{position:absolute;left:0;top:44px;width:100%;height:calc(100% - 44px);border:0;background:#fff}
     .p20-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#A39A90;font-size:16px}
@@ -41,7 +53,6 @@
     .p20-a,.p20-b{position:absolute;left:880px;top:50%;width:860px;translate:0 -50%}
     .p20-a h2,.p20-b h2{margin-top:30px;font-family:var(--sg);font-weight:300;font-size:58px;line-height:1.14;letter-spacing:-.025em;color:#1D1915}
     .p20-a h2 em{font-style:normal;font-weight:400;color:#E9733F}
-    .p20-b .p20-q{margin-top:14px;font-size:21px;font-style:italic;color:#8A8178}
     .p20-b h2 em{font-style:normal;font-weight:400;color:#1E9A5B}
     .p20-a p,.p20-b p{margin-top:26px;font-size:24px;line-height:1.5;font-weight:300;color:#5E5750;max-width:760px}
     .p20-b .pk-tag{background:linear-gradient(135deg,#3CC481,#178A4E)}
@@ -56,9 +67,9 @@
     .p20-lk svg{width:18px;height:18px;fill:none;stroke:#E0683A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .s17c.on .p20-b>*,.p20-b>*{opacity:0;transform:translateY(24px);filter:blur(8px);transition:opacity .3s,transform .3s,filter .3s}
     .s17c.on .p20-b.shown>*{opacity:1;transform:none;filter:none;transition:opacity .8s ease calc(.55s + var(--k,0) * .18s),transform 1s cubic-bezier(.2,.75,.15,1) calc(.55s + var(--k,0) * .18s),filter .8s ease calc(.55s + var(--k,0) * .18s)}
-    .p20-b>:nth-child(2){--k:1}.p20-b>:nth-child(3){--k:2}.p20-b>:nth-child(4){--k:3}
+    .p20-b>:nth-child(2){--k:1}.p20-b>:nth-child(3){--k:2}
 
-    .reduce .p20-ph,.reduce .p20-a>*,.reduce .p20-b>*{transition:none!important}
+    .reduce .p20-ph,.reduce .p20-gl,.reduce .p20-a>*,.reduce .p20-b>*{transition:none!important}
   </style>
   <script>
   (window.HOOKS = window.HOOKS || {}).s17c = function (sl) {
