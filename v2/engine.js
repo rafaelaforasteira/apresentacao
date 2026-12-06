@@ -27,24 +27,57 @@
   function steps(s) { return +(s.getAttribute('data-steps') || 0); }
   function paint() {
     var s = S[cur];
-    s.querySelectorAll('[data-step]').forEach(function (el) { el.classList.toggle('shown', +el.getAttribute('data-step') <= step); });
+    s.querySelectorAll('[data-step]').forEach(function (el) {
+      var on = +el.getAttribute('data-step') <= step;
+      if (!on && el.classList.contains('shown') && !fresh) el.classList.add('hid');   // saiu agora: anima a saída (textos divididos)
+      if (on || fresh) el.classList.remove('hid');
+      el.classList.toggle('shown', on);
+    });
+    fresh = false;
     var prevStep = s.getAttribute('data-stepn'); s.setAttribute('data-stepn', step);
     // contador: atual (com etapa de animação como decimal) → próximo · total
-    var P2 = function (n) { return (n < 9 ? '0' : '') + (n + 1); }, ns = steps(s), T = window.DECK_TOTAL || N;
-    var curTxt = P2(cur) + (step ? '.' + step : ''), nextTxt = step < ns ? P2(cur) + '.' + (step + 1) : (cur + 1 < T ? P2(cur + 1) : '—');
+    // data-cont: o slide continua o número do anterior (ex.: 17.3, 17.4…)
+    var P2 = function (n) { return (n < 10 ? '0' : '') + n; }, ns = steps(s);
+    var lab = function (i) { var n = 0, off = 0; for (var j = 0; j <= i; j++) { if (j > 0 && S[j].hasAttribute('data-cont')) off += steps(S[j - 1]) + 1; else { n++; off = 0; } } return [n, off]; };
+    var L = lab(cur), v = L[1] + step, L2 = cur + 1 < N ? lab(cur + 1) : null;
+    var curTxt = P2(L[0]) + (v ? '.' + v : ''), nextTxt = step < ns ? P2(L[0]) + '.' + (v + 1) : (L2 ? P2(L2[0]) + (L2[1] ? '.' + L2[1] : '') : '—');
     var pc = document.getElementById('pgCur'), pn = document.getElementById('pgNext');
     if (pc && pc.textContent !== curTxt) { pc.textContent = curTxt; pc.classList.remove('bump'); void pc.offsetWidth; pc.classList.add('bump'); }
     if (pn) pn.textContent = nextTxt;
     var hk = s.getAttribute('data-hook'); if (hk && window.HOOKS && HOOKS[hk + ':step'] && prevStep !== String(step)) HOOKS[hk + ':step'](s, step, reduce);
+    arm();
     bar.style.setProperty('--p', ((cur + (steps(s) ? step / (steps(s) + 1) : 0) + 1) / (window.DECK_TOTAL || N) * 100) + '%');
   }
+  // voltando para um slide já em uma etapa (ex.: do 4 para o 3.2): tudo aparece pronto, de uma vez, com um desfoque rápido
+  function settle(s) {
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (S[cur] !== s || !s.getAnimations) return;
+      s.getAnimations({ subtree: true }).forEach(function (a) {
+        var tm = a.effect && a.effect.getComputedTiming(); if (!tm || !isFinite(tm.endTime) || a.effect.target === s) return;
+        try { a.finish(); } catch (e) {}
+      });
+      s.animate([{ opacity: 0, filter: 'blur(14px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 650, easing: 'cubic-bezier(.2,.75,.15,1)' });
+    }); });
+  }
+  // saída do slide: o slide que sai continua "on" (tudo no lugar) e some junto, com um leve desfoque
+  var leaving = null, leaveT = 0, fresh = false;
+  function drop(s) { s.classList.remove('on', 'leaving'); FX.stop(s); }
   function go(i, st) {
     if (i < 0 || i >= N) return;
+    var back = i !== cur && cur > -1 && st > 0;
     if (i !== cur) {
-      if (S[cur]) { S[cur].classList.remove('on'); FX.stop(S[cur]); }
+      if (S[cur]) {
+        var o = S[cur]; if (leaving && leaving !== o) drop(leaving);
+        clearTimeout(leaveT); leaving = o; o.classList.add('leaving');
+        leaveT = setTimeout(function () { if (leaving === o) { drop(o); leaving = null; } }, reduce ? 0 : 620);
+      }
+      fresh = true;
       var changed = cur > -1;
       if (changed) root.classList.add('moved');   // a partir da 1ª troca, entradas esperam o slide anterior sair
-      cur = i; S[cur].classList.add('on'); FX.start(S[cur]);
+      cur = i; if (S[cur] === leaving) { clearTimeout(leaveT); leaving = null; } S[cur].classList.remove('leaving'); S[cur].classList.add('on'); FX.start(S[cur]);
+      // ao entrar de novo num slide já visto, as etapas começam do zero (senão as animações de entrada não se repetem)
+      var was = S[cur].querySelectorAll('[data-step].shown');
+      if (was.length) { S[cur].classList.add('rst'); was.forEach(function (el) { el.classList.remove('shown', 'hid'); }); void S[cur].offsetWidth; S[cur].classList.remove('rst'); void S[cur].offsetWidth; }
       root.setAttribute('data-bg', S[cur].getAttribute('data-bg') || 'light');
       if (window.rcPlay) rcPlay(S[cur]);
       var hk = S[cur].getAttribute('data-hook'); if (hk && window.HOOKS && HOOKS[hk]) HOOKS[hk](S[cur], reduce);
@@ -52,8 +85,29 @@
       history.replaceState(null, '', '#' + (cur + 1));
     }
     step = st; paint();
+    if (back && !reduce) settle(S[cur]);
   }
-  function next() { if (step < steps(S[cur])) { step++; paint(); } else go(cur + 1, 0); }
+  // ---------- trava: só avança quando a animação da etapa atual terminou ----------
+  // guarda as animações/transições (finitas) que começam logo depois de cada troca e espera todas acabarem
+  var gate = [], gateT = 0;
+  function arm() {
+    gate = []; gateT = performance.now(); var s = S[cur];
+    function grab() {
+      if (!document.getAnimations || S[cur] !== s) return;
+      document.getAnimations().forEach(function (a) {
+        var t = a.effect && a.effect.target; if (!t || !s.contains(t) || gate.indexOf(a) > -1) return;
+        var tm = a.effect.getComputedTiming(); if (!isFinite(tm.endTime) || tm.endTime > 12000) return; gate.push(a);
+      });
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(grab); }); setTimeout(grab, 160); setTimeout(grab, 420);
+  }
+  function busy() {
+    if (reduce) return false; if (performance.now() - gateT < 500) return true;
+    if (S[cur] && S[cur]._busy) return true;   // animações feitas em JS avisam pelo slide (sl._busy)
+    return gate.some(function (a) { return a.playState === 'running' || a.playState === 'pending'; });
+  }
+  setInterval(function () { root.classList.toggle('busy', busy()); }, 120);
+  function next() { if (busy()) return; if (step < steps(S[cur])) { step++; paint(); } else go(cur + 1, 0); }
   function prev() { if (step > 0) { step--; paint(); } else if (cur > 0) go(cur - 1, steps(S[cur - 1])); }
   window.DECK = { next: next, prev: prev, go: go };
 

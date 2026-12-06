@@ -10,16 +10,19 @@ const BR = JSON.parse(fs.readFileSync(path.join(D, 'brand', 'paths.json'), 'utf8
 const MARK = (cls = '') => `<svg class="${cls}" viewBox="0 0 958 584"><path fill="currentColor" fill-rule="evenodd" d="${BR.mark}"/></svg>`;
 const WORD = (cls = '') => `<svg class="${cls}" viewBox="0 0 816 132"><path fill="currentColor" fill-rule="evenodd" d="${BR.word}"/></svg>`;
 const FLAGS = JSON.parse(fs.readFileSync(path.join(D, 'brand', 'flags.json'), 'utf8'));
-const files = fs.readdirSync(path.join(D, 'slides')).filter(x => /^s\d+\.html$/.test(x)).sort();
+// cada bandeira usada na página ganha ids próprios (gradiente/recorte); ids repetidos fazem as bandeiras sumirem
+let FLAGN = 0;
+const FLAG = k => { const n = ++FLAGN; return FLAGS[k].replace(/id="(\w+)"/g, (_, i) => 'id="' + i + n + '"').replace(/url\(#(\w+)\)/g, (_, i) => 'url(#' + i + n + ')'); };
+const files = fs.readdirSync(path.join(D, 'slides')).filter(x => /^s\d+[a-z]?\.html$/.test(x)).sort();
 const slides = files.map((file, i) => {
   let h = fs.readFileSync(path.join(D, 'slides', file), 'utf8');
   const ch = (h.match(/data-ch="(\w+)"/) || [])[1];
-  return h.replace('{{FRAME}}', '').replace('{{FOOT}}', '').replace(/\{\{MARK:(\w*)\}\}/g, (_, c) => MARK(c)).replace(/\{\{WORD:(\w*)\}\}/g, (_, c) => WORD(c)).replace(/\{\{FLAG:(\w+)\}\}/g, (_, k) => FLAGS[k].replace('class="flag"', 'class="flag-i"'));
+  return h.replace('{{FRAME}}', '').replace('{{FOOT}}', '').replace(/\{\{MARK:(\w*)\}\}/g, (_, c) => MARK(c)).replace(/\{\{WORD:(\w*)\}\}/g, (_, c) => WORD(c)).replace(/\{\{FLAG:(\w+)\}\}/g, (_, k) => FLAG(k).replace('class="flag"', 'class="flag-i"')).replace(/\{\{IMG:(\w+)\}\}/g, (_, k) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(D, 'team', k + '.jpg')).toString('base64'));
 }).join('\n');
 const BG = `<div id="bg"><canvas class="fx" data-fx="corridor"></canvas>
 <div class="glass"></div></div>`;
 const I18N = JSON.parse(fs.readFileSync(path.join(D, 'i18n.json'), 'utf8'));
-const LANGUI = `<div id="lang" role="group" aria-label="Idioma / 语言">${I18N._langs.map(([k, l, t]) => `<button data-lang="${k}" title="${t}">${FLAGS[k]}<span>${l}</span></button>`).join('')}</div>`;
+const LANGUI = `<div id="lang" role="group" aria-label="Idioma / 语言">${I18N._langs.map(([k, l, t]) => `<button data-lang="${k}" title="${t}">${FLAG(k)}<span>${l}</span></button>`).join('')}</div>`;
 const CJK = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">`;
 const I18NJS = `window.I18N=${JSON.stringify(I18N)};window.DECK_TOTAL=${TOTAL};`;
 const CHROME = `<div class="frame"><div class="logo">${MARK('lm')}</div></div><div class="foot"><span></span><span class="pgn" title="Atual → Próximo · Total"><b id="pgCur">01</b><span class="pg-arr"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h20M16 1.5L21 6l-5 4.5"/></svg></span><span id="pgNext">02</span><i></i><span class="pg-tot">${TOTAL}</span></span></div>`;

@@ -1,0 +1,88 @@
+<!-- SLIDE 05 · O RESULTADO DO ACÚMULO
+     05   · título aparece no centro, sobe e entram as 4 consequências -->
+<section class="s s05" data-ch="visao" data-steps="0" data-bg="dark" data-hook="s05">
+  <div class="wrap">
+    <div class="r5-glow"></div>
+    <div class="r5-head">
+      <h2 class="r5-title rv" style="--d:.2s" data-t="s05.title">RESULTADO DO ACÚMULO</h2>
+      <p class="r5-sub rv" style="--d:.4s" data-t="s05.sub">uma operação que dificilmente sai do lugar</p>
+    </div>
+
+    <div class="r5-cards">
+      <article class="r5-card" style="--c:0">
+        <span class="r5-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3"/><path d="M3 19c0-3.3 2.7-5.2 6-5.2 1.2 0 2.3.2 3.2.7"/><path d="M15 13h6M15 16.5h6M15 20h6"/></svg></span>
+        <span class="r5-cat" data-t="s05.c1">Pessoas</span>
+        <h3 data-t="s05.t1">Equipe<br>sobrecarregada</h3>
+        <p data-t="s05.d1">Acúmulo de funções e muitas demandas para poucas pessoas, sem tempo para planejar o próximo passo.</p>
+      </article>
+      <article class="r5-card" style="--c:1">
+        <span class="r5-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4M19 5l1.5-1.5"/></svg></span>
+        <span class="r5-cat" data-t="s05.c2">Execução</span>
+        <h3 data-t="s05.t2">Execução<br>lenta</h3>
+        <p data-t="s05.d2">As entregas demoram, os prazos escorregam e boa parte do dia da equipe vai para apagar incêndios urgentes.</p>
+      </article>
+      <article class="r5-card" style="--c:2">
+        <span class="r5-ico"><svg viewBox="0 0 24 24"><path d="M4 4h6v3a1.5 1.5 0 0 0 3 0V4h0"/><path d="M4 4v6h3a1.5 1.5 0 0 1 0 3H4v7h6"/><path d="M14 14h6v6h-6zM16.5 10.5l3-3"/></svg></span>
+        <span class="r5-cat" data-t="s05.c3">Melhorias</span>
+        <h3 data-t="s05.t3">Melhorias<br>picadas</h3>
+        <p data-t="s05.d3">Ações isoladas e sem continuidade, que resolvem o problema do momento, mas não mudam a estrutura.</p>
+      </article>
+      <article class="r5-card" style="--c:3">
+        <span class="r5-ico"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6c1.6 0 3 .5 4.2 1.2M21 12s-3.5 6-9 6c-1.6 0-3-.5-4.2-1.2"/><path d="M9.5 14.5a3.5 3.5 0 0 1 5-5M4 20L20 4"/></svg></span>
+        <span class="r5-cat" data-t="s05.c4">Decisões</span>
+        <h3 data-t="s05.t4">Decisões<br>no escuro</h3>
+        <p data-t="s05.d4">Sem dados confiáveis, cada escolha vira uma aposta e fica difícil medir o que realmente funciona.</p>
+      </article>
+    </div>
+
+  </div>
+  <style>
+    /* brilho vermelho ao fundo: continuação da boca do funil */
+    .r5-glow{position:absolute;left:50%;top:560px;width:1700px;height:900px;margin-left:-850px;border-radius:50%;pointer-events:none;
+      background:radial-gradient(closest-side,rgba(217,43,43,.22),rgba(217,43,43,.08) 55%,transparent);opacity:0;transition:opacity .4s}
+    .s05.on .r5-glow{opacity:1;transition:opacity 1.6s ease calc(var(--enter,0s) + .2s)}
+
+    /* título: aparece no centro, segura um instante e sobe para o topo */
+    .r5-head{position:absolute;left:0;right:0;top:0;height:300px;transform-origin:50% 0;translate:0 300px;scale:1.12}
+    .s05.on .r5-head{animation:r5Up 2.5s both;animation-delay:var(--enter,0s)}
+    @keyframes r5Up{0%,48%{translate:0 300px;scale:1.12;animation-timing-function:cubic-bezier(.65,0,.25,1)}100%{translate:0 0;scale:1}}
+    .r5-title{position:absolute;top:126px;left:0;right:0;text-align:center;font-family:var(--sg);font-weight:300;font-size:68px;letter-spacing:.02em;color:#F4F1EC}
+    .r5-sub{position:absolute;top:216px;left:0;right:0;text-align:center;font-family:var(--sg);font-size:26px;font-weight:400;color:#F0503C;letter-spacing:.005em}
+    :root[data-lang=zh] .r5-title,:root[data-lang=yue] .r5-title{letter-spacing:.04em;font-size:62px}
+    :root[data-lang=zh] .r5-sub,:root[data-lang=yue] .r5-sub{letter-spacing:.08em}
+
+    /* as 4 consequências */
+    .r5-cards{position:absolute;left:170px;right:170px;top:340px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;pointer-events:none}
+    .s05.on .r5-cards{pointer-events:auto}
+    .r5-card{position:relative;height:440px;padding:38px 34px;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;
+      background:linear-gradient(165deg,rgba(232,52,48,.22),rgba(232,52,48,.05) 70%);border:1px solid rgba(239,68,60,.42);
+      -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,200,195,.18),0 30px 60px rgba(0,0,0,.3);
+      opacity:0;transform:translateY(-46px) scale(.97);filter:blur(8px);
+      transition:opacity .25s ease,transform .25s ease,filter .25s ease,border-color .35s,box-shadow .35s}
+    .s05.on .r5-card{opacity:1;transform:none;filter:none;
+      transition:opacity .7s ease,transform 1s cubic-bezier(.3,1.35,.5,1),filter .7s ease,border-color .35s,box-shadow .35s;
+      transition-delay:calc(var(--enter,0s) + 2.3s + var(--c) * .13s),calc(var(--enter,0s) + 2.3s + var(--c) * .13s),calc(var(--enter,0s) + 2.3s + var(--c) * .13s),0s,0s}
+    .r5-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(110% 60% at 0% 0%,rgba(255,150,140,.2),transparent 60%);pointer-events:none}
+    .r5-card:hover{border-color:rgba(255,140,130,.8);box-shadow:inset 0 1px 0 rgba(255,200,195,.22),0 30px 70px rgba(0,0,0,.35),0 0 50px rgba(232,52,48,.25)}
+    .r5-ico{position:relative;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;color:#FFC2BC;
+      background:linear-gradient(160deg,rgba(232,52,48,.32),rgba(232,52,48,.1));border:1px solid rgba(239,68,60,.55)}
+    .r5-ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .r5-cat{position:relative;margin-top:34px;font-family:var(--sg);font-size:15px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#F0503C}
+    .r5-card h3{position:relative;margin-top:12px;font-family:var(--sg);font-weight:400;font-size:27px;line-height:1.15;letter-spacing:-.02em;color:#F4F1EC;white-space:nowrap}
+    .r5-card p{position:relative;margin-top:auto;padding-top:22px;border-top:1px solid rgba(239,68,60,.28);font-size:18.5px;line-height:1.6;color:#DCCAC6;font-weight:300;text-wrap:balance}
+    :root[data-lang=zh] .r5-cat,:root[data-lang=yue] .r5-cat{letter-spacing:.16em;font-size:17px}
+    :root[data-lang=zh] .r5-card h3,:root[data-lang=yue] .r5-card h3{letter-spacing:.04em}
+    :root[data-lang=zh] .r5-card p,:root[data-lang=yue] .r5-card p{line-height:1.75;letter-spacing:.02em}
+    /* 05.1: frase de transição */
+    .reduce .r5-glow,.reduce .r5-head,.reduce .r5-card{transition:none!important;animation:none!important}
+    .reduce .r5-head{translate:0 0;scale:1}
+  </style>
+  <script>
+  (window.HOOKS = window.HOOKS || {}).s05 = function (sl, reduce) {
+    if (reduce || !window.SFX) return;
+    [0, 1, 2, 3].forEach(function (i) {
+      setTimeout(function () { if (sl.classList.contains('on')) SFX.tok(i); }, 2900 + i * 130);
+    });
+  };
+  </script>
+</section>

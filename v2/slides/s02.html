@@ -81,7 +81,7 @@
     .card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 80% at 0% 0%,rgba(249,134,86,.16),transparent 60%);opacity:.8;pointer-events:none}
     .card::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);pointer-events:none}
     .cards.shown .card{opacity:1;transform:none;filter:none}
-    .cards:not(.shown) .card{transition-duration:.28s,.3s,.28s,.3s;transition-delay:0s}
+    .cards:not(.shown) .card{transition-duration:.45s,.45s,.45s,.3s;transition-delay:0s}
     .s02[data-stepn="0"] .g-kick,.s02[data-stepn="0"] .goal,.s02[data-stepn="0"] .tl{transition-delay:.25s}
     .cards.shown .card::after{animation:cardSheen 1.4s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(1.1s + var(--c) * .14s)}
     @keyframes cardSheen{to{left:130%}}
@@ -106,6 +106,7 @@
   </style>
   <script>
   (window.HOOKS = window.HOOKS || {}).s02 = function (sl, reduce) {
+    sl._s02prev = +(sl.getAttribute('data-stepn') || 0);   // etapa em que o slide ficou da última vez
     // Linha do tempo: risquinho 0 = 01.01 (R$ 0); risquinho k = fechamento do mês k (k × R$ 833.333,33).
     // Ao entrar: o ponto percorre mês a mês, esperando cada valor fechar. Clique num risquinho: vai direto até ele.
     var intEl = sl.querySelector('.g-int'), cEl = sl.querySelector('.g-cents'), goal = sl.querySelector('.goal');
@@ -143,7 +144,7 @@
         ['pointerdown', 'mousedown', 'touchstart', 'touchend'].forEach(function (ev) { b.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true }); });
         b.addEventListener('click', function (e) {
           e.stopPropagation();
-          var k = +b.getAttribute('data-k'), run = ++st.run;
+          var k = +b.getAttribute('data-k'), run = ++st.run; sl._busy = false;
           sl.classList.add('built'); dot.classList.add('on'); goal.classList.remove('done'); select(k);
           if (reduce) { paint(k, at(k)); months(k); return; }
           var d = Math.min(1500, 450 + Math.abs(k - st.pos) * 110);
@@ -156,10 +157,12 @@
     var off = document.documentElement.classList.contains('moved') ? 0 : -500;   // aberto direto no slide: sem o respiro da troca
     sl.classList.remove('built'); goal.classList.remove('done'); select(-1);
     dot.classList.remove('on'); months(0); paint(0, 0);
-    if (reduce) { sl.classList.add('built'); paint(12, TOTAL); months(12); dot.classList.add('on'); goal.classList.add('done'); return; }
+    // depois que a contagem já rodou uma vez, voltar ao slide mostra tudo pronto (sem recontar)
+    if (reduce || sl._s02done) { sl.classList.add('built'); paint(12, TOTAL); months(12); dot.classList.add('on'); goal.classList.add('done'); sl._busy = false; return; }
+    sl._busy = true;   // trava o avanço até a contagem chegar nos 10 milhões
     function month(k) {
-      if (!live(run)) return;
-      if (k > 12) { goal.classList.add('done'); if (window.SFX) SFX.chime(); return; }
+      if (!live(run)) { if (st.run === run) sl._busy = false; return; }
+      if (k > 12) { goal.classList.add('done'); sl._s02done = true; sl._busy = false; if (window.SFX) SFX.chime(); return; }
       travel(k, k === 1 ? 1200 : 680, run, function () { if (window.SFX && k < 12) SFX.tok(-1); setTimeout(function () { month(k + 1); }, 420); });
     }
     setTimeout(function () { if (live(run)) sl.classList.add('built'); }, 1250 + off);   // a linha do tempo nasce
@@ -178,15 +181,18 @@
         ['pointerdown', 'mousedown', 'click'].forEach(function (ev) { c.addEventListener(ev, function (e) { e.stopPropagation(); }); });
       });
     }
-    if (step !== 1) return;
+    // os números só contam quando o 2.1 entra vindo do 2; voltando do 2.2 (ou entrando direto no 2.2) já ficam prontos
+    var from = sl._s02prev; sl._s02prev = step;
+    if (step < 1) return;
+    var anim = step === 1 && from === 0, tok = sl._cTok = (sl._cTok || 0) + 1;
     cards.forEach(function (c, i) {
       var b = c.querySelector('b'), to = +b.getAttribute('data-to');
-      if (reduce) { b.textContent = fmt(to); return; }
+      if (reduce || !anim) { b.textContent = fmt(to); return; }
       b.textContent = '0';
       setTimeout(function () {
         var t0 = performance.now(), dur = 1100;
         (function tick(now) {
-          if (sl.getAttribute('data-stepn') === '0') return;
+          if (sl.getAttribute('data-stepn') === '0' || sl._cTok !== tok) return;
           var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
           b.textContent = fmt(Math.round(to * e));
           if (t < 1) { if (window.SFX && i === 2) SFX.tick(); requestAnimationFrame(tick); } else if (window.SFX) SFX.tok(i);

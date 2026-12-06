@@ -1,0 +1,42 @@
+<!-- SLIDE 15 · NÃO EXISTE MARKETING QUE FAÇA MILAGRE (tema claro, slide de texto)
+     15   · "Contextualizando" + a frase principal
+     15.1 · a frase sobe um pouco e entra a ponte para o plano de marketing (sem selo) -->
+<section class="s s15" data-ch="est" data-steps="1" data-bg="paper">
+  <div class="wrap">
+    <div class="p15-top">
+      <span class="p15-kick" data-t="s15.kick">Contextualizando</span>
+      <h2 class="p15-main" data-split="words" data-t="s15.main">Não existe marketing que faça <em>milagre</em> se esses pilares não forem desenvolvidos e organizados.</h2>
+    </div>
+    <div class="p15-next" data-step="1">
+      <p data-t="s15.next">Com a base em construção, o marketing deixa de apagar incêndios e passa a <em>acelerar o crescimento</em>.</p>
+    </div>
+  </div>
+  <style>
+    .p15-top{position:absolute;left:0;right:0;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;transition:top 1.1s cubic-bezier(.65,0,.25,1),opacity 1s ease}
+    .s15:not([data-stepn="0"]) .p15-top{top:43%}
+    .p15-kick{display:inline-flex;align-items:center;gap:18px;font-family:var(--sg);font-size:20px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#E0683A;
+      opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .4s,transform .4s,filter .4s}
+    .p15-kick::before,.p15-kick::after{content:"";width:46px;height:1.5px;background:linear-gradient(90deg,transparent,#F98656)}
+    .p15-kick::after{background:linear-gradient(90deg,#F98656,transparent)}
+    .s15.on .p15-kick{opacity:1;transform:none;filter:none;transition:opacity .8s ease calc(var(--enter,0s) + .1s),transform .9s cubic-bezier(.2,.75,.15,1) calc(var(--enter,0s) + .1s),filter .8s ease calc(var(--enter,0s) + .1s)}
+    :root[data-lang=zh] .p15-kick,:root[data-lang=yue] .p15-kick{letter-spacing:.4em}
+    .p15-main{margin-top:34px;width:1420px;text-align:center;font-family:var(--sg);font-weight:300;font-size:68px;line-height:1.18;letter-spacing:-.03em;color:#1D1915}
+    .p15-main em,.p15-main em .ch{font-style:normal;font-weight:400;color:#E9733F}
+    .booted .s.on.s15 .p15-main .ch{animation-delay:calc(var(--enter,0s) + .5s + var(--k) * 70ms)}
+    :root[data-lang=zh] .p15-main,:root[data-lang=yue] .p15-main{letter-spacing:.04em;line-height:1.4;font-size:62px}
+
+    .p15-next{position:absolute;left:0;right:0;top:63.5%;display:flex;flex-direction:column;align-items:center;gap:34px;
+      opacity:0;transform:translateY(24px);filter:blur(8px);transition:opacity .4s ease,transform .4s ease,filter .4s ease}
+    .p15-next.shown{opacity:1;transform:none;filter:none;transition:opacity .9s ease .7s,transform 1s cubic-bezier(.2,.75,.15,1) .7s,filter .9s ease .7s}
+    .p15-next p{width:1180px;text-align:center;font-family:var(--sg);font-weight:300;font-size:36px;line-height:1.4;color:#5E5750}
+    .p15-next p em{font-style:normal;font-weight:500;color:#1E9A5B}
+    .p15-chip{display:inline-flex;align-items:center;gap:14px;padding:14px 26px;border-radius:999px;background:#1D1915;color:#F5F2EC;
+      font-family:var(--sg);font-size:19px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 14px 32px rgba(30,20,10,.18);
+      opacity:0;transform:translateX(-14px);transition:opacity .3s,transform .3s}
+    .p15-next.shown .p15-chip{opacity:1;transform:none;transition:opacity .7s ease 1.4s,transform .8s cubic-bezier(.2,.75,.15,1) 1.4s}
+    .p15-chip svg{width:26px;height:13px;color:#F98656}
+    :root[data-lang=zh] .p15-next p,:root[data-lang=yue] .p15-next p{letter-spacing:.04em;line-height:1.6}
+    :root[data-lang=zh] .p15-chip,:root[data-lang=yue] .p15-chip{letter-spacing:.2em}
+    .reduce .p15-top,.reduce .p15-kick,.reduce .p15-next,.reduce .p15-chip{transition:none!important}
+  </style>
+</section>

@@ -1,0 +1,63 @@
+<!-- SLIDE 09 · A PIRÂMIDE DE SUSTENTAÇÃO EMPRESARIAL (tema claro)
+     09   · título + a base (Financeira) se assenta
+     09.1 · Organizacional   09.2 · Operacional   09.3 · Estratégica (topo) -->
+<section class="s s09" data-ch="pilares" data-steps="3" data-bg="paper">
+  <div class="wrap">
+    <h2 class="p9-title rv" style="--d:.2s" data-t="s09.title">A pirâmide de <em>sustentação</em> empresarial</h2>
+    <div class="p9-shadow"></div>
+    <svg class="p9-pyr" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <linearGradient id="p9g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E26A3B"/><stop offset="1" stop-color="#C4512A"/></linearGradient>
+        <linearGradient id="p9g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F47B4A"/><stop offset="1" stop-color="#DD6536"/></linearGradient>
+        <linearGradient id="p9g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB9A6E"/><stop offset="1" stop-color="#F07E4F"/></linearGradient>
+        <linearGradient id="p9g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC7AA"/><stop offset="1" stop-color="#FA9E74"/></linearGradient>
+      </defs>
+      <g class="p9-l" data-step="0" style="--i:0"><polygon fill="url(#p9g0)" stroke="url(#p9g0)" points="160,900 1240,900 1115.4,750 284.6,750"/><text x="700" y="842">01</text></g>
+      <g class="p9-l" data-step="1" style="--i:1"><polygon fill="url(#p9g1)" stroke="url(#p9g1)" points="301.2,730 1098.8,730 974.2,580 425.8,580"/><text x="700" y="672">02</text></g>
+      <g class="p9-l" data-step="2" style="--i:2"><polygon fill="url(#p9g2)" stroke="url(#p9g2)" points="442.5,560 957.5,560 832.9,410 567.1,410"/><text x="700" y="502">03</text></g>
+      <g class="p9-l top" data-step="3" style="--i:3"><polygon fill="url(#p9g3)" stroke="url(#p9g3)" points="583.7,390 816.3,390 700,236"/><text x="700" y="358">04</text></g>
+      <g class="p9-k" data-step="0"><path pathLength="1" d="M1190 825H1290"/></g>
+      <g class="p9-k" data-step="1"><path pathLength="1" d="M1048 655H1290"/></g>
+      <g class="p9-k" data-step="2"><path pathLength="1" d="M907 485H1290"/></g>
+      <g class="p9-k" data-step="3"><path pathLength="1" d="M766 315H1290"/></g>
+    </svg>
+    <div class="p9-lab" data-step="0" style="top:825px"><span class="p9-tag" data-t="s09.t1">01 · Base</span><h3 data-t="s09.n1">Financeira</h3><p data-t="s09.d1">Garante a viabilidade econômica e a capacidade de investimento.</p></div>
+    <div class="p9-lab" data-step="1" style="top:655px"><span class="p9-tag">02</span><h3 data-t="s09.n2">Organizacional</h3><p data-t="s09.d2">Estabelece a gestão, as pessoas e as responsabilidades.</p></div>
+    <div class="p9-lab" data-step="2" style="top:485px"><span class="p9-tag">03</span><h3 data-t="s09.n3">Operacional</h3><p data-t="s09.d3">Garante a capacidade de executar e entregar.</p></div>
+    <div class="p9-lab" data-step="3" style="top:315px"><span class="p9-tag" data-t="s09.t4">04 · Topo</span><h3 data-t="s09.n4">Estratégica</h3><p data-t="s09.d4">Direciona o posicionamento, a geração de receita e o crescimento.</p></div>
+  </div>
+  <style>
+    .p9-title{position:absolute;top:96px;left:0;right:0;text-align:center;font-family:var(--sg);font-weight:300;font-size:56px;letter-spacing:-.025em;color:#1D1915}
+    .p9-title em{font-style:normal;font-weight:400;color:#E9733F}
+    :root[data-lang=zh] .p9-title,:root[data-lang=yue] .p9-title{letter-spacing:.04em;font-size:54px}
+
+    /* chão: sombra suave que aparece com a base */
+    .p9-shadow{position:absolute;left:170px;width:1060px;top:880px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,60,25,.22),transparent);opacity:0;transform:scaleX(.6);transition:opacity .4s,transform .4s}
+    .s09.on .p9-shadow{opacity:1;transform:none;transition:opacity 1.2s ease calc(var(--enter,0s) + .6s),transform 1.4s cubic-bezier(.2,.75,.15,1) calc(var(--enter,0s) + .6s)}
+
+    .p9-pyr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+    /* camadas: descem do alto e se assentam sobre a anterior, com um pequeno quique */
+    .p9-l{opacity:0;transform:translateY(-70px);filter:blur(6px);transition:opacity .45s ease,transform .45s ease,filter .45s ease}
+    .p9-l.shown{opacity:1;transform:none;filter:drop-shadow(0 14px 22px rgba(150,70,30,.18));
+      transition:opacity .6s ease .5s,transform 1s cubic-bezier(.3,1.35,.5,1) .5s,filter .8s ease .5s}
+    .p9-l polygon{stroke-width:18;stroke-linejoin:round}
+    .p9-l text{font-family:var(--sg);font-weight:300;font-size:58px;letter-spacing:-.02em;fill:#fff;fill-opacity:.9;text-anchor:middle;dominant-baseline:middle}
+    .p9-l.top text{font-size:42px;fill:#8A3A16;fill-opacity:.85}
+    /* linhas-guia: saem da camada e levam ao texto */
+    .p9-k path{fill:none;stroke:rgba(224,104,58,.5);stroke-width:1.5;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease}
+    .p9-k.shown path{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.5,0,.2,1) 1.2s}
+
+    .p9-lab{position:absolute;left:1290px;width:540px;padding:4px 0 4px 24px;translate:0 -50%;opacity:0;transform:translateX(-24px);filter:blur(8px);transition:opacity .4s ease,transform .4s ease,filter .4s ease}
+    .p9-lab.shown{opacity:1;transform:none;filter:none;transition:opacity .8s ease 1.6s,transform .9s cubic-bezier(.2,.75,.15,1) 1.6s,filter .8s ease 1.6s}
+    /* barra de destaque: a linha-guia termina nela, colada no texto */
+    .p9-lab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:2px;background:linear-gradient(180deg,#F98656,#E0683A);transform:scaleY(0);transition:transform .3s ease}
+    .p9-lab.shown::before{transform:none;transition:transform .7s cubic-bezier(.2,.75,.15,1) 1.75s}
+    .p9-tag{display:block;font-family:var(--sg);font-size:15px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#E0683A}
+    .p9-lab h3{margin-top:6px;font-family:var(--sg);font-weight:400;font-size:38px;letter-spacing:-.02em;color:#1D1915;line-height:1.1}
+    .p9-lab p{margin-top:8px;font-size:20px;line-height:1.5;font-weight:300;color:#5E5750}
+    :root[data-lang=zh] .p9-lab h3,:root[data-lang=yue] .p9-lab h3{letter-spacing:.04em}
+    :root[data-lang=zh] .p9-lab p,:root[data-lang=yue] .p9-lab p{letter-spacing:.03em;line-height:1.7}
+
+    .reduce .p9-l,.reduce .p9-k path,.reduce .p9-lab::before,.reduce .p9-lab,.reduce .p9-shadow{transition:none!important}
+  </style>
+</section>
