@@ -17,7 +17,7 @@
             e Brasil (embaixo), e as linhas do pessoal ligam na Xingyu. -->
 <section class="s s06" data-ch="visao" data-steps="6" data-bg="dark" data-hook="s06">
   <div class="wrap">
-    <div class="t6-kick rv" style="--d:.2s"><b data-t="s06.kick">Na prática:</b> <span data-t="s06.desc">tudo é urgente, e nada chega a 100%.</span></div>
+    <div class="t6-kick rv" style="--d:.2s"><span data-t="s06.desc">Tudo é urgente, nada chega a 100%.</span></div>
 
     <!-- coluna de stand-by (estilo Trello, uma coluna só) -->
     <div class="t6-col">
@@ -84,7 +84,7 @@
     </div>
   </div>
   <style>
-    .t6-kick{position:absolute;top:150px;left:50%;width:1340px;margin-left:-670px;text-align:center;font-family:var(--sg);font-size:19px;font-weight:500;line-height:1.65;letter-spacing:.2em;text-transform:uppercase;color:#F1EEEA;text-wrap:balance}
+    .t6-kick{position:absolute;top:170px;left:94px;width:1000px;text-align:left;font-family:var(--sg);font-size:19px;font-weight:500;line-height:1.65;letter-spacing:.2em;text-transform:uppercase;color:#F1EEEA;text-wrap:balance}
     .t6-kick b{color:var(--brand);font-weight:500;margin-right:.35em}
     :root[data-lang=zh] .t6-kick,:root[data-lang=yue] .t6-kick{letter-spacing:.14em;font-size:21px}
 
@@ -134,7 +134,7 @@
     .g-dot.ok{fill:#D8F5E1;filter:drop-shadow(0 0 6px #6EC88C) drop-shadow(0 0 16px rgba(110,200,140,.9))}
     .t7-org{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
     .s06.k5 .t7-org{opacity:1;transition:opacity .6s ease .9s}
-    .t7-agents{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle at 240px 480px,transparent 81px,#000 82px);mask-image:radial-gradient(circle at 240px 480px,transparent 81px,#000 82px)}
+    .t7-agents{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle at 240px 480px,transparent 70px,#000 100px);mask-image:radial-gradient(circle at 240px 480px,transparent 70px,#000 100px)}
     .t7-a{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;opacity:0;transition:opacity .5s;z-index:3}
     .t7-a.on{opacity:1}
     .t7-a img,.t7-a .fl{position:relative;z-index:1;display:block;width:100%;height:100%;box-sizing:border-box;border-radius:50%;object-fit:cover;border:2.5px solid #F98656;
@@ -191,8 +191,8 @@
     /* 06.1: pop-up de vidro */
     .t6-pop{position:absolute;left:56px;top:96px;width:1808px;height:928px;padding:0 48px;border-radius:36px;z-index:8;text-align:center;
       display:flex;flex-direction:column;align-items:center;justify-content:center;
-      background:radial-gradient(60% 55% at 50% 50%,rgba(22,16,15,.72),rgba(20,15,14,.42));border:1px solid rgba(255,255,255,.18);
-      -webkit-backdrop-filter:blur(5px) saturate(1.1);backdrop-filter:blur(5px) saturate(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 40px 120px rgba(0,0,0,.5);
+      background:radial-gradient(60% 55% at 50% 50%,rgba(58,20,17,.72),rgba(44,15,13,.44));border:1px solid rgba(240,80,60,.34);
+      -webkit-backdrop-filter:blur(5px) saturate(1.1);backdrop-filter:blur(5px) saturate(1.1);box-shadow:inset 0 1px 0 rgba(255,190,175,.16),inset 0 0 120px rgba(240,80,60,.1),0 40px 120px rgba(0,0,0,.5);
       opacity:0;transform:translateY(70px) scale(.97);pointer-events:none;transition:opacity .45s ease,transform .5s ease}
     .t6-pop.shown{opacity:1;transform:none;transition:opacity .8s ease .15s,transform 1s cubic-bezier(.2,.75,.15,1) .15s}
     .s06[data-stepn="2"] .t6-pop,.s06.k3 .t6-pop{opacity:0;transform:translateY(-50px) scale(.98);transition:opacity .45s ease,transform .5s ease}
@@ -215,7 +215,7 @@
     /* cada parada deixa uma bolinha neon */
     .t6-dots{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
     .t6-dots circle{transform-box:fill-box;transform-origin:center;animation:t6Dot .6s cubic-bezier(.3,1.6,.5,1) both;transition:opacity 1.4s}
-    .t6-dots circle.old{opacity:0}
+    .t6-dots circle.old{opacity:0;animation:none}
     @keyframes t6Dot{0%{transform:scale(0);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}
 
     /* tarefas no quadro */
@@ -432,17 +432,19 @@
         return 'M' + Math.round(a[0]) + ' ' + Math.round(a[1]) + 'C' + c1[0] + ' ' + c1[1] + ' ' + c2[0] + ' ' + c2[1] + ' ' + Math.round(b[0]) + ' ' + Math.round(b[1]);
       }
       function dot(at, c) {
+        [].slice.call(dots.children).forEach(function (o) { if (!o.classList.contains('old') && Math.abs(o.getAttribute('cx') - at[0]) < 3 && Math.abs(o.getAttribute('cy') - at[1]) < 3) { o.classList.add('old'); setTimeout(function () { o.remove(); }, 1500); } });
         var d = document.createElementNS(NS, 'circle'); d.setAttribute('cx', at[0]); d.setAttribute('cy', at[1]); d.setAttribute('r', 5.5);
         d.style.fill = c; d.style.filter = 'drop-shadow(0 0 4px ' + c + ') drop-shadow(0 0 10px ' + c + ')'; dots.appendChild(d);
         var all = dots.children; if (all.length > 36) { var o = all[0]; o.classList.add('old'); setTimeout(function () { o.remove(); }, 1500); }
+        return d;
       }
       function travel(pp, to, done) {
         pp.moving = true;
         var path = document.createElementNS(NS, 'path'); path.setAttribute('d', curve(pp.pos, to, pp.lc)); pp.lc = curve.c2; path.style.stroke = TONES[pp.p]; svg.appendChild(path);
         var L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
-        if (svg.querySelectorAll('path:not(.old)').length > 16) { var o = svg.querySelector('path:not(.old)'); o.classList.add('old'); setTimeout(function () { o.remove(); }, 1700); }
+        if (svg.querySelectorAll('path:not(.old)').length > 16) { var o = svg.querySelector('path:not(.old)'); o.classList.add('old'); if (o._dot) o._dot.classList.add('old'); setTimeout(function () { o.remove(); if (o._dot) o._dot.remove(); }, 1700); }
         anim((900 + L * .5) * (mode === 2 ? .55 : 1), function (t) { var e = ease(t), pt = path.getPointAtLength(L * e); path.style.strokeDashoffset = L * (1 - e); put(pp, [pt.x, pt.y]); },
-          function () { pp.moving = false; dot(to, TONES[pp.p]); done(); });
+          function () { pp.moving = false; path._dot = dot(to, TONES[pp.p]); done(); });
       }
 
       // ---------- rotina de cada pessoa ----------
@@ -547,7 +549,7 @@
       }
       // ---------- 06.3: o emaranhado cresce e o pessoal se empilha ----------
       var CY = 570, SX = 1800, SY = [245, 375, 505, 635, 765, 895], XG = 2220;
-      function mk(d, c, cls) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); p.setAttribute('class', cls); p.style.stroke = c; bind.appendChild(p); return p; }
+      function mk(d, c, cls, who) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); if (who !== undefined) p.setAttribute('data-p', who); p.setAttribute('pathLength', '1'); p.setAttribute('class', cls); p.style.stroke = c; bind.appendChild(p); return p; }
       function stack(now) {
         if (mode === 3) return; mode = 3;
         var ft = sl._t6 = token + .5; // para todas as rotinas do quadro
@@ -579,13 +581,13 @@
             run(1500, function (t) { var e = ease(t), q = tr.getPointAtLength(TL * e); tr.style.strokeDashoffset = TL * (1 - e); put(pp, t < 1 ? [q.x, q.y] : b); });
           }, 450 + i * 110);
           for (j = 0; j < 7; j++) {
-            s = pts.length ? pts[Math.floor(G() * pts.length)] : [1060 + G() * 520, 260 + G() * 640];
-            mk('M' + Math.round(s[0]) + ' ' + Math.round(s[1]) + 'C' + Math.round(s[0] + 120 + G() * 160) + ' ' + Math.round(s[1] + (G() - .5) * 200) + ' ' + Math.round(SX - 160 - G() * 100) + ' ' + Math.round(b[1] + (G() - .5) * 70) + ' ' + SX + ' ' + b[1], tone, 'b')
+            s = [130 + G() * 260, 300 + G() * 620];
+            mk('M' + Math.round(s[0]) + ' ' + Math.round(s[1]) + 'C' + Math.round(s[0] + 420 + G() * 520) + ' ' + Math.round(260 + G() * 640) + ' ' + Math.round(SX - 220 - G() * 160) + ' ' + Math.round(b[1] + (G() - .5) * 90) + ' ' + SX + ' ' + b[1], tone, 'b', pp.p)
               .style.transitionDelay = (now ? 0 : 1.9 + i * .08 + j * .04) + 's';
           }
           for (j = 0; j < 2; j++) {
             o = (i - (act.length - 1) / 2) * 7 + (j ? 2.5 : -2.5);
-            mk('M' + SX + ' ' + b[1] + 'C' + (SX + 200) + ' ' + b[1] + ' ' + (XG - 220) + ' ' + (CY + o) + ' ' + (XG - 80) + ' ' + (CY + o * .12), tone, 'l');
+            mk('M' + SX + ' ' + b[1] + 'C' + (SX + 200) + ' ' + b[1] + ' ' + (XG - 220) + ' ' + (CY + o) + ' ' + (XG - 80) + ' ' + (CY + o * .12), tone, 'l', pp.p);
           }
         });
         if (now) sl.classList.add('kb');
@@ -631,7 +633,7 @@
     function T7(sl, step, reduce, fresh) {
       var st = sl._t7s;
       if (st && (fresh || step < 5)) { // quem estava na grade sai em fade (não some de uma vez)
-        st.dead = true; st.hid.forEach(function (o) { o.style.opacity = ''; }); [].slice.call(st.layer.children).forEach(function (n) { n.style.transition = 'opacity .45s ease'; n.style.opacity = '0'; setTimeout(function () { n.remove(); }, 500); });
+        st.dead = true; st.hid.forEach(function (o) { o.style.opacity = ''; if (o.tagName === 'path') o.style.transition = ''; }); [].slice.call(st.layer.children).forEach(function (n) { n.style.transition = 'opacity .45s ease'; n.style.opacity = '0'; setTimeout(function () { n.remove(); }, 500); });
         sl._t7s = st = null;
       }
       if (step < 5) return;
@@ -645,6 +647,8 @@
       function sp() { return st.mode === 6 ? 900 : 300; }
       function W() { return st.mode === 6 ? 380 : 2400; }
       function put(a, x, y) { a.x = x; a.y = y; a.el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+      // perto do disco da Xingyu a pessoa vai sumindo e reaparece do outro lado, sem corte
+      function veil(a) { var d = Math.hypot(a.x - XJ, a.y - ROWS[1]); a.el.style.transition = 'none'; a.el.style.opacity = Math.min(1, Math.max(0, (d - 62) / 90)).toFixed(3); }
       function free(n, a) { return occ[n] === undefined || occ[n] === a.id; }
       function mk(def, k) {
         var fl = def[0] < 0, el = document.createElement('div'), av = fl ? null : sl.querySelector('.t6-av[data-p="' + def[0] + '"] img');
@@ -715,7 +719,7 @@
             var a = lane[i], lim = i ? lane[i - 1].x - 130 : ENX;
             if (!i) { if (free(ENN, a)) occ[ENN] = a.id; else lim = Math.max(a.x, XJ); }
             var nx = Math.max(a.x, Math.min(a.x + v * dt, lim)), k = Math.min(1, Math.max(0, (nx - a.sx) / (XJ - a.sx))), e = k * k * (3 - 2 * k);
-            put(a, nx, a.sy + (ROWS[1] - a.sy) * e);
+            put(a, nx, a.sy + (ROWS[1] - a.sy) * e); veil(a);
           }
           if (lane.length && lane[0].x >= ENX - .5 && occ[ENN] === lane[0].id) { var a0 = lane.shift(); a0.node = ENN; put(a0, ENX, ROWS[1]); move(a0, 0); }
           if (lane.length) requestAnimationFrame(f); else laneOn = false;
@@ -737,7 +741,7 @@
       // para um ponto espalhado do gráfico (linha de cima, linha de baixo, fim…), começando a trabalhar na hora
       var SPREAD = [2, 17, 7, 20, 4, 23, 13, 1, 18, 5, 22, 10, 6, 19, 3, 21, 0, 16, 11, 9, 12, 14, 15, 8];
       function rushAll(list) {
-        var V = 820, taken = {}, gap = 420, moving = 0;
+        var V = 760, taken = {}, gap = 230, moving = 0;
         list.forEach(origin);
         list.sort(function (x, y) { return (x.orig ? 0 : 1) - (y.orig ? 0 : 1) || x.sy - y.sy; });
         // enquanto o time entra, a linha do meio fica reservada para a entrada
@@ -757,13 +761,14 @@
             if (a.orig) {
               var nm = a.orig.querySelector('span'); a.el.insertAdjacentHTML('beforeend', '<i class="nm">' + (nm ? nm.textContent : '') + '</i>');
               a.orig.style.transition = 'none'; a.orig.style.opacity = '0'; st.hid.push(a.orig);
+              [].slice.call(sl.querySelectorAll('.t6-bind path[data-p="' + a.p + '"]')).forEach(function (p) { p.style.transition = 'opacity 1.1s ease .2s'; p.style.opacity = '0'; st.hid.push(p); });
             }
             a.el.style.transition = 'none'; put(a, a.sx, a.sy); a.el.classList.add('on'); void a.el.offsetWidth; a.el.style.transition = '';
             var T = cum[cum.length - 1], t0 = performance.now();
             (function f(now) {
               if (!alive()) return;
               var d = Math.min(T, (now - t0) / 1000 * V), j = 1; while (j < cum.length - 1 && cum[j] < d) j++;
-              var s = (d - cum[j - 1]) / ((cum[j] - cum[j - 1]) || 1); put(a, pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * s, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * s);
+              var s = (d - cum[j - 1]) / ((cum[j] - cum[j - 1]) || 1); put(a, pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * s, pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * s); veil(a);
               if (d < T) return requestAnimationFrame(f);
               a.node = a.dest; var nm = a.el.querySelector('.nm'); if (nm) { nm.classList.add('off'); setTimeout(function () { nm.remove(); }, 600); }
               if (--moving === 0) for (var c = 0; c < 8; c++) if (occ[8 + c] === 'E') delete occ[8 + c];
