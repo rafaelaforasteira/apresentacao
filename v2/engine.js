@@ -114,6 +114,8 @@
   document.getElementById('stage').addEventListener('click', function (e) { (e.clientX < innerWidth * .28 ? prev : next)(); });
   addEventListener('keydown', function (e) {
     var k = e.key;
+    if (OV.open) { if (k === 'Escape' || k === 'g' || k === 'G') { e.preventDefault(); OV.close(); } return; }
+    if (k === 'g' || k === 'G') { e.preventDefault(); OV.show(); return; }
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(k) > -1) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(k) > -1) { e.preventDefault(); prev(); }
     else if (k === 'Home') go(0, 0); else if (k === 'End') go(N - 1, 0);
@@ -124,8 +126,57 @@
   addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : prev)(); }, { passive: true });
   function full() { if (!document.fullscreenElement) root.requestFullscreen && root.requestFullscreen().catch(function () {}); else document.exitFullscreen(); }
   var hb = document.querySelectorAll('#hud button');
-  hb = document.querySelectorAll('#hud button:not(#bSnd)');
+  hb = document.querySelectorAll('#hud button:not(#bSnd):not(#bGrid)');
   hb[0].onclick = function (e) { e.stopPropagation(); prev(); }; hb[1].onclick = function (e) { e.stopPropagation(); next(); }; hb[2].onclick = function (e) { e.stopPropagation(); full(); };
+
+  // ================= TODOS OS SLIDES (grade de miniaturas) =================
+  // botão no HUD, tecla G ou clique no contador; clicar numa miniatura entra no slide já montado (todas as etapas)
+  var OV = (function () {
+    var el = null, grid = null, api = { open: false };
+    function labOf(i) { var n = 0, off = 0; for (var j = 0; j <= i; j++) { if (j > 0 && S[j].hasAttribute('data-cont')) off += steps(S[j - 1]) + 1; else { n++; off = 0; } } return (n < 10 ? '0' : '') + n + (off ? '.' + off : ''); }
+    function thumb(i) {
+      var src = S[i], c = src.cloneNode(true), ns = steps(src);
+      c.classList.remove('leaving', 'rst'); c.classList.add('on');
+      c.setAttribute('data-stepn', ns); c.removeAttribute('data-hook');
+      c.querySelectorAll('[data-step]').forEach(function (x) { x.classList.add('shown'); x.classList.remove('hid'); });
+      c.querySelectorAll('iframe,script').forEach(function (x) { x.remove(); });
+      c.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
+      c.querySelectorAll('.on.mm-pop').forEach(function (x) { x.classList.remove('on'); });
+      var card = document.createElement('button'); card.className = 'ov-c' + (i === cur ? ' cur' : '');
+      card.setAttribute('data-bg', src.getAttribute('data-bg') || 'light');
+      var box = document.createElement('div'); box.className = 'ov-t';
+      var sc = document.createElement('div'); sc.className = 'ov-sc'; sc.appendChild(c); box.appendChild(sc);
+      var lb = document.createElement('span'); lb.className = 'ov-l'; lb.textContent = labOf(i);
+      card.appendChild(box); card.appendChild(lb);
+      card.addEventListener('click', function (ev) { ev.stopPropagation(); api.close(); jump(i); });
+      return card;
+    }
+    function size() { if (!grid || !grid.firstChild) return; var w = grid.firstChild.querySelector('.ov-t').clientWidth; grid.style.setProperty('--k', w / 1920); }
+    api.show = function () {
+      if (!el) {
+        el = document.createElement('div'); el.id = 'ovw';
+        el.innerHTML = '<div class="ov-h"><b>Todos os slides</b><span>G ou Esc para fechar</span><button class="ov-x" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ov-g"></div>';
+        document.body.appendChild(el); grid = el.querySelector('.ov-g');
+        el.querySelector('.ov-x').addEventListener('click', function (ev) { ev.stopPropagation(); api.close(); });
+        el.addEventListener('click', function (ev) { ev.stopPropagation(); if (ev.target === el) api.close(); });
+        addEventListener('resize', size);
+      }
+      grid.innerHTML = ''; for (var i = 0; i < N; i++) grid.appendChild(thumb(i));
+      api.open = true; el.classList.add('on'); size();
+      var c = grid.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'center' });
+    };
+    api.close = function () { if (!el) return; api.open = false; el.classList.remove('on'); setTimeout(function () { if (!api.open) grid.innerHTML = ''; }, 400); };
+    return api;
+  })();
+  // entra no slide com todas as etapas já montadas, sem esperar as animações
+  function jump(i) {
+    var st = steps(S[i]), willSettle = st > 0 && i !== cur;
+    if (i === cur) { step = st; paint(); } else go(i, st);
+    if (!willSettle && !reduce) settle(S[cur]);
+  }
+  document.getElementById('bGrid').onclick = function (e) { e.stopPropagation(); OV.open ? OV.close() : OV.show(); };
+  var pgn = document.querySelector('.pgn'); if (pgn) { pgn.style.cursor = 'pointer'; pgn.addEventListener('click', function (e) { e.stopPropagation(); OV.show(); }); }
+  DECK.overview = function () { OV.show(); };
 
   // ================= EFEITOS =================
   var FX = (function () {

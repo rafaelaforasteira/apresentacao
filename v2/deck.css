@@ -228,3 +228,24 @@ html,body{transition:background-color 1.3s cubic-bezier(.4,0,.2,1)}
 
 /* reinício das etapas ao voltar a um slide: volta ao estado inicial sem transição (para a entrada tocar de novo) */
 .s.rst [data-step],.s.rst [data-step] *,.s.rst [data-step]::before,.s.rst [data-step]::after,.s.rst [data-step] *::before,.s.rst [data-step] *::after{transition:none!important}
+
+/* ---------- todos os slides: grade de miniaturas ---------- */
+#ovw{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:rgba(12,11,10,.9);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+#ovw.on{opacity:1;visibility:visible;transition:opacity .3s ease}
+.ov-h{display:flex;align-items:center;gap:18px;padding:22px 32px 14px;color:var(--ice);font-family:var(--sg)}
+.ov-h b{font-size:20px;font-weight:500}
+.ov-h span{font-size:13px;color:var(--t3)}
+.ov-x{all:unset;margin-left:auto;cursor:pointer;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);color:var(--ice)}
+.ov-x:hover{border-color:var(--or)}
+.ov-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ov-g{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 18px;padding:10px 32px 40px;align-content:start}
+.ov-c{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.ov-t{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#060607;box-shadow:0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .2s,transform .2s}
+.ov-c[data-bg=paper] .ov-t{background:#F5F2EC}
+.ov-c:hover .ov-t{box-shadow:0 0 0 2px var(--or);transform:translateY(-2px)}
+.ov-c.cur .ov-t{box-shadow:0 0 0 3px var(--or)}
+.ov-sc{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(var(--k,.14));transform-origin:0 0;pointer-events:none}
+.ov-sc .s,.ov-sc .s *{transition:none!important;animation:none!important}
+.ov-sc .s{opacity:1;visibility:visible;filter:none;transform:none}
+.ov-l{font-family:var(--sg);font-size:14px;font-weight:500;color:var(--t2)}
+.ov-c.cur .ov-l{color:var(--or)}
